@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Oral Exam — English Level I (A1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+
+
+
+
+  :root{
+    --sun-50:#fff7f0; --sun-100:#ffead6; --sun-200:#ffcfa0; --sun-400:#ff9d47;
+    --sun-500:#f2761c; --sun-600:#d35a0a;
+    --ink-900:#3a2a1c; --ink-700:#5c4632; --ink-500:#8a7157;
+    --paper:#ffffff; --line:#f6e0c8;
+    --good:#1b9e6b; --good-bg:#e7f8f0; --bad:#d1495b; --bad-bg:#fdecee;
+    --shadow: 0 10px 30px -14px rgba(180,80,10,0.28);
+    --radius-card: 18px; --radius-pill: 999px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:
+      radial-gradient(1100px 480px at 12% -10%, var(--sun-100), transparent 60%),
+      radial-gradient(900px 420px at 100% 0%, var(--sun-50), transparent 55%),
+      var(--sun-50);
+    color:var(--ink-900); min-height:100vh; line-height:1.5;
+  }
+  h1,h2,h3,h4{font-family:'Sora',system-ui,sans-serif;margin:0;}
+  p{margin:0 0 10px 0;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px 70px;}
+
+  .hero{background:linear-gradient(135deg, var(--sun-600), var(--sun-400) 65%, #ffce8a);color:#fff;padding:38px 20px 84px;position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-60px;bottom:-90px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.10);}
+  .hero::before{content:"";position:absolute;left:60%;top:-70px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,0.08);}
+  .hero-inner{max-width:960px;margin:0 auto;position:relative;z-index:2;}
+  .kicker{font-size:14px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,0.92);display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.16);padding:6px 14px;border-radius:var(--radius-pill);margin-bottom:16px;}
+  .hero h1{font-size:clamp(28px,4.2vw,40px);font-weight:800;max-width:660px;line-height:1.12;}
+  .hero p.lead{font-size:16.5px;max-width:580px;margin-top:12px;color:rgba(255,255,255,0.94);}
+
+  .navcard{max-width:960px;margin:-46px auto 30px;background:var(--paper);border-radius:20px;box-shadow:var(--shadow);padding:14px;position:relative;z-index:5;}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;}
+  .tab-btn{border:none;background:var(--sun-50);color:var(--ink-700);font-family:'Inter',sans-serif;font-weight:600;font-size:14px;padding:11px 18px;border-radius:var(--radius-pill);cursor:pointer;transition:all .18s ease;display:flex;align-items:center;gap:7px;}
+  .tab-btn:hover{background:var(--sun-100);}
+  .tab-btn.active{background:linear-gradient(135deg,var(--sun-500),var(--sun-600));color:#fff;box-shadow:0 6px 16px -6px rgba(211,90,10,0.45);}
+  .tab-btn .num{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,0.35);display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;}
+  .tab-btn:not(.active) .num{background:var(--sun-200);color:var(--sun-600);}
+
+  .toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;}
+  .save-status{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-500);}
+  .save-status .led{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none;}
+  .toolbar .tools{display:flex;gap:8px;flex-wrap:wrap;}
+  .tool-btn{border:1.5px solid var(--sun-200);background:#fff;color:var(--sun-600);font-family:'Inter',sans-serif;font-weight:600;font-size:12.5px;padding:8px 14px;border-radius:var(--radius-pill);cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+  .tool-btn:hover{background:var(--sun-50);}
+  .tool-btn.danger{color:var(--bad);border-color:#f4c6cc;}
+  .name-field{display:flex;align-items:center;gap:8px;}
+  .name-field label{font-size:12.5px;color:var(--ink-500);font-weight:600;white-space:nowrap;}
+  .name-field input{border:1.5px solid var(--sun-200);border-radius:var(--radius-pill);padding:7px 14px;font-size:13px;font-family:'Inter',sans-serif;color:var(--ink-900);background:#fbfdff;width:170px;}
+  .name-field input:focus{outline:none;border-color:var(--sun-500);background:#fff;}
+  .writing-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  @media print{
+    .navcard, footer.foot{display:none !important;}
+    .hero{padding:16px 0;background:none;color:var(--ink-900);}
+    .hero::after, .hero::before{display:none;}
+    .hero .kicker{background:var(--sun-100);color:var(--sun-600);}
+    body{background:#fff;}
+    .card{box-shadow:none;border:1px solid var(--line);}
+    .tool-btn, .btn, .btn-row{display:none !important;}
+  }
+
+  section.panel{display:none;animation:fade .25s ease;}
+  section.panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-card);padding:26px 26px;margin-bottom:20px;box-shadow:var(--shadow);}
+  .card h2{font-size:22px;color:var(--ink-900);margin-bottom:6px;}
+  .card h3{font-size:16px;margin-top:22px;margin-bottom:6px;}
+  .card .sub{color:var(--ink-500);font-size:14.5px;margin-bottom:18px;}
+  .eyebrow{font-size:12.5px;font-weight:600;color:var(--sun-600);background:var(--sun-100);display:inline-block;padding:4px 12px;border-radius:var(--radius-pill);margin-bottom:10px;}
+
+  label.q{display:block;font-weight:600;font-size:14.5px;color:var(--ink-900);margin:14px 0 6px;}
+  input[type=text], textarea, select{width:100%;font-family:'Inter',sans-serif;font-size:14.5px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink-900);background:#fbfdff;}
+  input[type=text]:focus, textarea:focus, select:focus{outline:none;border-color:var(--sun-500);background:#fff;}
+  textarea{resize:vertical;min-height:70px;}
+  .field-ok{border-color:var(--good) !important;background:var(--good-bg) !important;}
+  .field-bad{border-color:var(--bad) !important;background:var(--bad-bg) !important;}
+
+  .btn{border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:700;font-size:14px;padding:11px 20px;border-radius:var(--radius-pill);background:linear-gradient(135deg,var(--sun-500),var(--sun-600));color:#fff;box-shadow:0 8px 18px -8px rgba(211,90,10,0.5);display:inline-flex;align-items:center;gap:8px;}
+  .btn.ghost{background:#fff;color:var(--sun-600);border:1.5px solid var(--sun-200);box-shadow:none;}
+  .btn-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+  .feedback{margin-top:12px;font-size:14px;font-weight:600;padding:10px 14px;border-radius:10px;display:none;}
+  .feedback.show{display:block;}
+  .feedback.ok{background:var(--good-bg);color:var(--good);}
+  .feedback.warn{background:#fff6e0;color:#9a6b00;}
+
+  .be-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  .be-table th{background:var(--sun-500);color:#fff;font-family:'Sora',sans-serif;font-size:13.5px;padding:10px 12px;text-align:left;}
+  .be-table td{padding:10px 12px;font-size:14px;border-top:1px solid var(--line);background:#fff;}
+  .be-table tr:nth-child(even) td{background:var(--sun-50);}
+  .be-table td.gap{font-weight:800;color:var(--sun-600);text-align:center;}
+
+  .quote-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
+  .quote-card{flex:1 1 160px;background:var(--sun-50);border-radius:12px;padding:14px 16px;font-family:'Sora',sans-serif;font-size:14px;color:var(--ink-900);font-weight:600;}
+  .quote-card span{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:12.5px;color:var(--sun-600);margin-bottom:4px;}
+
+  .greet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px;}
+  .greet-card{background:var(--sun-50);border:1px solid var(--line);border-radius:16px;padding:16px 18px;}
+  .greet-card .gc-head{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+  .greet-card .gc-ic{width:32px;height:32px;border-radius:10px;background:var(--sun-500);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none;}
+  .greet-card h4{font-size:14.5px;color:var(--ink-900);}
+  .greet-card ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;}
+  .greet-card li{font-size:13.5px;color:var(--ink-700);background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 10px;}
+  .greet-card li b{color:var(--ink-900);}
+
+  .scene-block{background:var(--sun-50);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+  .scene-block p{font-size:14.5px;line-height:1.75;}
+
+  .ex-block{border-top:1px dashed var(--line);padding-top:16px;margin-top:16px;}
+  .ex-block:first-of-type{border-top:none;margin-top:0;padding-top:0;}
+  .ex-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:var(--ink-900);color:#fff;font-size:12.5px;font-weight:700;margin-right:8px;}
+  .item-row{display:flex;gap:10px;align-items:center;margin:8px 0;}
+  .item-row .txt{font-size:14.5px;color:var(--ink-900);flex:1;}
+  .item-row input[type=text]{max-width:240px;}
+  .item-row select{max-width:240px;}
+
+  .word-bank{background:var(--sun-50);border:1.5px dashed var(--sun-200);border-radius:14px;padding:14px 16px;margin:14px 0 20px;}
+  .word-bank .wb-label{display:block;font-family:'Sora',sans-serif;font-weight:700;font-size:13px;color:var(--sun-600);text-transform:uppercase;letter-spacing:.04em;margin-bottom:9px;}
+  .wb-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .wb-chip{background:#fff;border:1.5px solid var(--sun-200);color:var(--ink-700);font-size:13px;font-weight:600;padding:6px 13px;border-radius:var(--radius-pill);}
+
+  .prompt-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .chip{background:#fff;border:1.5px solid var(--sun-200);color:var(--sun-600);font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:var(--radius-pill);}
+  .things{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px;}
+  .thing{background:var(--sun-50);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:center;font-size:13px;color:var(--ink-700);min-width:96px;}
+  .thing .em{display:block;font-size:30px;line-height:1.2;}
+  .thing b{display:block;font-family:'Sora',sans-serif;font-size:12.5px;color:var(--ink-900);margin-top:2px;}
+
+  /* org chart */
+  .org{margin:8px 0 6px;}
+  .org-level{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .org-link{width:2px;height:16px;background:var(--sun-200);margin:6px auto;}
+  .org-box{background:var(--sun-50);border:1.5px solid var(--sun-200);border-radius:12px;padding:10px 12px;min-width:176px;text-align:center;flex:1 1 176px;max-width:210px;}
+  .org-box b{display:block;font-family:'Sora',sans-serif;font-size:13.5px;margin-bottom:6px;color:var(--ink-900);}
+  .org-box select{max-width:none;font-size:13px;padding:8px 8px;}
+  .org-box.static{background:#fff;border-style:dashed;}
+  .org-box.static span{font-size:13px;color:var(--ink-700);}
+
+  /* collapsible */
+  details.collapsible{background:var(--sun-50);border:1.5px solid var(--sun-200);border-radius:14px;padding:12px 16px;margin-bottom:12px;}
+  details.collapsible summary{cursor:pointer;list-style:none;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--ink-900);display:flex;align-items:center;gap:8px;}
+  details.collapsible summary::-webkit-details-marker{display:none;}
+  details.collapsible summary::after{content:"▾";margin-left:auto;color:var(--sun-500);font-size:14px;transition:transform .15s ease;}
+  details.collapsible[open] summary::after{transform:rotate(180deg);}
+  details.collapsible .collapsible-body{margin-top:12px;}
+
+  .steps{counter-reset:step;list-style:none;padding:0;margin:0;}
+  .steps li{counter-increment:step;position:relative;padding:14px 14px 14px 52px;background:var(--sun-50);border-radius:14px;margin-bottom:10px;}
+  .steps li::before{content:counter(step);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--sun-500);color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+  .steps li h4{font-size:15px;margin-bottom:3px;color:var(--ink-900);}
+  .steps li p{font-size:14px;color:var(--ink-700);margin:0;}
+
+  .starters{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0 4px;}
+  .starter{background:var(--sun-50);border-radius:10px;padding:8px 12px;font-size:13.5px;color:var(--ink-700);font-family:'Sora',sans-serif;font-weight:600;}
+  .word-count{font-size:13px;color:var(--ink-500);margin-top:8px;}
+  .teacher-note{margin-top:22px;border:1.5px dashed var(--sun-200);border-radius:14px;padding:14px 16px;background:var(--sun-50);}
+  .teacher-note .eyebrow{margin-bottom:6px;}
+  .teacher-note p{font-size:13.5px;color:var(--ink-700);margin:0;}
+  .self-check{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;}
+  .self-check li{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-700);}
+  .self-check input{accent-color:var(--sun-500);}
+
+  /* vocabulary game */
+  .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .mcard{position:relative;border:none;border-radius:12px;min-height:88px;background:linear-gradient(135deg,var(--sun-500),var(--sun-600));color:#fff;font-family:'Sora',sans-serif;font-size:22px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:6px;}
+  .mcard .mface{display:none;align-items:center;justify-content:center;text-align:center;width:100%;}
+  .mcard.flipped{background:#fff;color:var(--ink-900);border:2px solid var(--sun-200);}
+  .mcard.flipped .mface, .mcard.matched .mface{display:flex;}
+  .mcard.flipped .mback, .mcard.matched .mback{display:none;}
+  .mcard.matched{background:var(--good-bg);border:2px solid var(--good);color:var(--good);cursor:default;}
+  .mem-em{font-size:36px;line-height:1;}
+  .mem-w{font-size:14px;font-weight:700;}
+  .ginfo{display:flex;justify-content:space-between;font-family:'Sora',sans-serif;font-weight:700;font-size:13px;color:var(--ink-500);margin-bottom:8px;}
+  .learned{margin-top:14px;background:var(--sun-50);border:1.5px dashed var(--sun-200);border-radius:14px;padding:12px 14px;}
+  .learned b{font-family:'Sora',sans-serif;font-size:12.5px;color:var(--sun-600);text-transform:uppercase;letter-spacing:.04em;}
+  .learned ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;}
+  .learned li{font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 10px;}
+  .speed-card{border:1.5px solid var(--sun-200);border-radius:16px;padding:18px 20px;background:#fff;margin-top:8px;}
+  .speed-head{display:flex;justify-content:space-between;font-family:'Sora',sans-serif;font-weight:700;font-size:13px;color:var(--ink-500);margin-bottom:8px;}
+  .timerbar{height:8px;background:var(--sun-100);border-radius:999px;overflow:hidden;margin-bottom:14px;}
+  .timerbar div{height:100%;width:100%;background:linear-gradient(90deg,var(--sun-400),var(--sun-600));}
+  .m-q2{font-family:'Sora',sans-serif;font-size:19px;font-weight:700;color:var(--ink-900);margin-bottom:12px;line-height:1.35;}
+  .opts{display:grid;gap:8px;}
+  .opt-btn{border:1.5px solid var(--sun-200);background:#fff;color:var(--ink-900);font-family:'Inter',sans-serif;font-weight:600;font-size:15px;padding:12px 14px;border-radius:12px;cursor:pointer;text-align:left;}
+  .opt-btn:hover:not(:disabled){background:var(--sun-50);}
+  .opt-btn.correct{background:var(--good-bg);border-color:var(--good);color:var(--good);}
+  .opt-btn.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);}
+  .badge-card{text-align:center;background:linear-gradient(135deg,var(--sun-50),var(--sun-100));border:1.5px solid var(--sun-200);border-radius:18px;padding:22px;margin-top:10px;}
+  .badge-card .badge-em{font-size:54px;line-height:1.1;}
+  .badge-card h3{margin:6px 0 4px;font-size:22px;}
+  @media(max-width:640px){ .mgrid{grid-template-columns:repeat(4,1fr);} .mcard{min-height:72px;} .mem-em{font-size:28px;} .mem-w{font-size:11.5px;} }
+  /* mission boarding pass */
+  .stampbar{display:inline-flex;gap:8px;}
+  .stamp{width:34px;height:34px;border-radius:50%;border:2px dashed rgba(255,255,255,0.45);display:inline-flex;align-items:center;justify-content:center;font-size:17px;opacity:.55;}
+  .stamp.on{border-style:solid;border-color:var(--sun-200);background:rgba(255,207,160,0.25);opacity:1;}
+  .puzzle{position:relative;border:1.5px solid var(--sun-200);border-radius:16px;padding:16px 18px;background:#fff;margin-bottom:14px;}
+  .puzzle.locked{opacity:.45;pointer-events:none;background:var(--sun-50);}
+  .puzzle.solved{background:var(--good-bg);border-color:var(--good);}
+  .pz-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-family:'Sora',sans-serif;}
+  .pz-num{width:28px;height:28px;border-radius:50%;background:var(--ink-900);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none;}
+  .pz-state{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink-500);}
+  .pz-sub{font-size:14px;color:var(--ink-500);margin-bottom:10px;}
+  .forecast{background:var(--sun-50);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;}
+  .fc-title{font-family:'Sora',sans-serif;font-weight:700;font-size:14px;margin-bottom:8px;}
+  .packrow{display:flex;flex-wrap:wrap;gap:6px;}
+  .pchip{border:1.5px solid var(--sun-200);background:#fff;color:var(--ink-700);font-family:'Inter',sans-serif;font-weight:600;font-size:13px;padding:7px 12px;border-radius:999px;cursor:pointer;}
+  .pchip.sel{background:var(--sun-500);border-color:var(--sun-600);color:#fff;}
+  .trip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px;}
+  .trip{background:var(--sun-50);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ink-700);}
+  .trip b{display:block;font-family:'Sora',sans-serif;font-size:14px;color:var(--ink-900);margin-bottom:4px;}
+  .bpass{border:2px dashed var(--ink-900);border-radius:18px;background:linear-gradient(135deg,var(--sun-50),var(--sun-100));padding:18px 20px;margin-top:10px;}
+  .bp-head{font-family:'Sora',sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;color:var(--sun-600);margin-bottom:12px;}
+  .bp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;}
+  .bp-grid small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-500);}
+  .bp-grid b{font-family:'Sora',sans-serif;font-size:16px;color:var(--ink-900);}
+  .bp-msg{margin:12px 0 0;font-size:14px;color:var(--ink-700);}
+  footer.foot{text-align:center;color:var(--ink-500);font-size:12.5px;margin-top:20px;}
+
+  @media(max-width:640px){
+    .hero{padding:30px 16px 96px;}
+    .card{padding:20px 18px;}
+    .item-row{flex-direction:column;align-items:stretch;}
+    .item-row input[type=text], .item-row select{max-width:none;}
+  }
+
+  /* warm-up bingo */
+  .scorebar{display:flex;align-items:center;justify-content:space-between;background:var(--ink-900);color:#fff;border-radius:12px;padding:10px 16px;margin-bottom:14px;font-family:'Sora',sans-serif;}
+  .scorebar b{font-size:22px;color:var(--sun-200);}
+  .roundtag{display:inline-block;font-family:'Sora',sans-serif;font-weight:700;font-size:13px;color:var(--sun-600);background:var(--sun-100);padding:6px 14px;border-radius:999px;margin-bottom:12px;}
+  .bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px;}
+  .bsq{background:var(--sun-50);border:1.5px solid var(--sun-200);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--ink-700);min-height:116px;transition:all .15s ease;}
+  .bsq b{font-family:'Sora',sans-serif;font-size:11.5px;color:var(--sun-600);text-transform:uppercase;letter-spacing:.03em;}
+  .bsq input[type=text]{padding:7px 9px;font-size:13px;}
+  .bsq.done{background:var(--good-bg);border-color:var(--good);}
+  .bsq.line{box-shadow:0 0 0 3px var(--sun-400);}
+  /* floor plans */
+  .plan-label{font-family:'Sora',sans-serif;font-weight:700;font-size:13px;color:var(--sun-600);margin:6px 0;}
+  .plan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:2px solid var(--ink-900);border-radius:14px;padding:10px;background:var(--sun-50);margin-bottom:6px;}
+  .plan .room{background:#fff;border:1.5px solid var(--sun-200);border-radius:10px;padding:10px 8px;text-align:center;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+  .plan .room b{font-family:'Sora',sans-serif;font-size:13px;color:var(--ink-900);}
+  .plan .room small{font-size:11.5px;color:var(--ink-500);}
+  .plan .room.blank{border-style:dashed;background:var(--sun-100);}
+  .plan .room.blank b{color:var(--sun-600);font-size:20px;}
+  .plan .room select{font-size:12.5px;padding:8px 6px;max-width:none;}
+  .plan .corridor{grid-column:1 / -1;text-align:center;font-size:11.5px;letter-spacing:.35em;text-transform:uppercase;color:var(--ink-500);background:repeating-linear-gradient(90deg,var(--sun-100) 0 12px,transparent 12px 24px);border-radius:6px;padding:4px 0;}
+  @media(max-width:640px){ .bingo{grid-template-columns:repeat(2,1fr);} }
+
+
+
+  /* roulette */
+  .game-teams{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+  .team{flex:1 1 150px;background:var(--sun-50);border:1.5px solid var(--sun-200);border-radius:14px;padding:10px 12px;text-align:center;}
+  .team input[type=text]{border:none;background:transparent;text-align:center;font-family:'Sora',sans-serif;font-weight:700;font-size:14px;padding:2px;width:100%;}
+  .team .score{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--sun-600);line-height:1.1;}
+  .wheel-wrap{position:relative;width:290px;max-width:100%;height:300px;margin:10px auto 0;}
+  .wheel-pointer{position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-size:30px;color:var(--ink-900);z-index:3;line-height:1;}
+  .wheel{width:264px;height:264px;border-radius:50%;margin:26px auto 0;border:6px solid var(--ink-900);position:relative;transition:transform 4s cubic-bezier(.17,.67,.2,1);box-shadow:0 12px 30px -12px rgba(58,42,28,.5);}
+  .wlabel{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;font-size:32px;display:flex;align-items:center;justify-content:center;}
+  .wheel-legend{text-align:center;font-size:13px;color:var(--ink-500);margin:4px 0 10px;}
+  .challenge{border:2px solid var(--sun-500);border-radius:16px;padding:16px 18px;background:#fff;margin-top:12px;}
+  .ch-head{font-family:'Sora',sans-serif;font-weight:800;color:var(--sun-600);font-size:15px;margin-bottom:6px;}
+  .ch-timer{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:700;margin-bottom:12px;}
+  .ch-award{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .ch-award select{width:auto;padding:8px 10px;}
+  select.inline-sel{display:inline-block;width:auto;max-width:190px;padding:5px 8px;font-size:14px;}
+  .check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:6px;}
+  .check-pill{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13.5px;cursor:pointer;user-select:none;}
+  .check-pill input{accent-color:var(--sun-500);}
+
+
+  /* final ladder + interview */
+  .rungs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+  .rung{width:30px;height:30px;border-radius:50%;border:2px solid var(--sun-200);background:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:12px;color:var(--ink-500);}
+  .rung.cur{border-color:var(--sun-600);background:var(--sun-500);color:#fff;transform:scale(1.12);}
+  .rung.done{background:var(--good-bg);border-color:var(--good);color:var(--good);}
+  .rung.miss{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);}
+  .rung.skip{background:var(--sun-100);border-style:dashed;}
+  .qcard{border:2px solid var(--sun-500);border-radius:16px;padding:16px 18px;background:#fff;}
+  .q-head{display:flex;justify-content:space-between;align-items:center;font-family:'Sora',sans-serif;font-weight:700;font-size:13px;color:var(--ink-500);margin-bottom:8px;}
+  .unit-chip{display:inline-block;background:var(--sun-100);color:var(--sun-600);border-radius:999px;padding:3px 10px;font-family:'Sora',sans-serif;font-weight:700;font-size:12px;}
+  .ll-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .int-empty{text-align:center;color:var(--ink-500);padding:18px;border:1.5px dashed var(--sun-200);border-radius:14px;background:var(--sun-50);font-size:14px;}
+  .interview{border:2px solid var(--sun-500);border-radius:16px;padding:16px 18px;background:#fff;margin:10px 0;}
+  .interview .int-empty{border:none;background:transparent;padding:6px;}
+  .int-cat{font-family:'Sora',sans-serif;font-weight:800;font-size:13px;color:var(--sun-600);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
+  .int-role{font-size:13px;color:var(--ink-500);font-weight:600;}
+
+
+  /* oral exam page */
+  body:not(.teacher) .teacher-only{display:none !important;}
+  .teacher-only{border:2px dashed var(--sun-500);}
+  .teacher-q{margin-top:12px;background:var(--sun-50);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6;}
+  .deck-status{margin-left:auto;font-family:'Sora',sans-serif;font-weight:700;font-size:13px;color:var(--ink-500);}
+  .oral-card{border:2px solid var(--sun-500);border-radius:18px;padding:18px 20px;background:#fff;margin-top:14px;}
+  .oral-card.empty{border-style:dashed;border-color:var(--sun-200);background:var(--sun-50);color:var(--ink-500);text-align:center;padding:26px;font-size:15px;}
+  .oral-card.small{margin-top:12px;padding:14px 16px;}
+  .oc-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap;}
+  .oc-head h3{margin:0;font-size:20px;}
+  .oc-num{background:var(--ink-900);color:#fff;border-radius:999px;padding:4px 12px;font-family:'Sora',sans-serif;font-weight:700;font-size:12px;}
+  .oc-list{margin:8px 0 10px 20px;padding:0;line-height:1.8;font-size:16px;}
+  .oc-use{background:var(--sun-100);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0 0;}
+  .mode-row{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap;}
+  .mode-btn{border:2px solid var(--sun-200);background:#fff;color:var(--ink-700);font-family:'Sora',sans-serif;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer;}
+  .mode-btn.active{background:var(--sun-500);border-color:var(--sun-600);color:#fff;}
+  .names-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+  .names-row input{flex:1 1 160px;}
+  .roles-out{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .role-chip{background:var(--sun-100);border-radius:999px;padding:7px 14px;font-size:14px;}
+  .priv-box{border:2px solid var(--ink-900);border-radius:14px;padding:14px 16px;background:#fff;margin-top:10px;}
+  .priv-warn{font-family:'Sora',sans-serif;font-weight:800;font-size:12px;color:var(--bad);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+  .priv-print{border:1px dashed var(--ink-500);border-radius:10px;padding:8px 12px;margin-bottom:8px;}
+  .timer{margin-top:18px;border:2px solid var(--sun-200);border-radius:18px;padding:16px;background:var(--sun-50);text-align:center;}
+  .tm-phase{font-family:'Sora',sans-serif;font-weight:800;font-size:16px;color:var(--sun-600);text-transform:uppercase;letter-spacing:.05em;}
+  .tm-time{font-family:'Sora',sans-serif;font-weight:800;font-size:54px;line-height:1.1;color:var(--ink-900);margin:4px 0 8px;}
+  .tm-list{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0;}
+  .tm-chip{background:#fff;border:1.5px solid var(--sun-200);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--ink-500);}
+  .tm-chip.cur{background:var(--sun-500);border-color:var(--sun-600);color:#fff;}
+  @media print{ .toolbar,.timer,.navcard .tabs{display:none !important;} .panel{display:block !important;} }
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="kicker">🎓 Final oral exam · English Level I (A1)</span>
+    <h1>Final Oral Exam</h1>
+    <p class="lead">Part 1: individual presentation. Part 2: group task in pairs or trios. Draw your card, prepare and speak!</p>
+  </div>
+</div>
+
+<div class="navcard">
+  <div class="tabs" id="tabNav">
+    <button class="tab-btn active" data-panel="p-part1"><span class="num">1</span> Part 1 · Individual</button>
+    <button class="tab-btn" data-panel="p-part2"><span class="num">2</span> Part 2 · Group task</button>
+    <button class="tab-btn" data-panel="p-help"><span class="num">3</span> Checklists &amp; language</button>
+  </div>
+  <div class="toolbar">
+    <div class="tools">
+      <button class="tool-btn" id="teacherBtn" onclick="toggleTeacher()">👩‍🏫 Teacher view: off</button>
+      <button class="tool-btn" onclick="printPage()">🖨 Print / Save as PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- PART 1 -->
+  <section class="panel active" id="p-part1">
+    <div class="card">
+      <span class="eyebrow">Part 1 · Individual presentation</span>
+      <h2>Draw your card</h2>
+      <p class="sub">You have <strong>1 minute</strong> to prepare (write only key words), then you speak for about <strong>2 minutes</strong>. After that, the examiner asks you <strong>two questions</strong>.</p>
+      <div class="btn-row">
+        <button class="btn" onclick="drawCard1()">🎴 Draw a card</button>
+        <button class="btn ghost" onclick="resetDeck1()">↻ Reset deck</button>
+        <span class="deck-status" id="deck1">Cards left: 6 / 6</span>
+      </div>
+      <div id="p1Card" class="oral-card empty">Press “Draw a card” to begin.</div>
+      <div class="timer" id="t1box"></div>
+    </div>
+
+    <div class="card">
+      <details class="collapsible">
+        <summary>See all the cards</summary>
+        <div class="collapsible-body" id="p1All"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PART 2 -->
+  <section class="panel" id="p-part2">
+    <div class="card">
+      <span class="eyebrow">Part 2 · Group task</span>
+      <h2>Draw your situation</h2>
+      <p class="sub">Work with one or two classmates. Each student has <strong>private information: don't show your card!</strong> Talk, ask questions and negotiate to solve the problem together. At the end, one student reports your decision.</p>
+
+      <div class="mode-row">
+        <button class="mode-btn active" id="modePair" onclick="setMode('pair')">Pair (2 students)</button>
+        <button class="mode-btn" id="modeTrio" onclick="setMode('trio')">Trio (3 students)</button>
+      </div>
+
+      <div class="names-row">
+        <input type="text" id="nm0" placeholder="Student 1 (optional)">
+        <input type="text" id="nm1" placeholder="Student 2 (optional)">
+        <input type="text" id="nm2" placeholder="Student 3 (optional)" style="display:none;">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="drawSituation()">🎴 Draw a situation</button>
+        <button class="btn" onclick="drawRoles()">🎲 Draw roles</button>
+        <button class="btn ghost" onclick="resetDeck2()">↻ Reset deck</button>
+        <span class="deck-status" id="deck2">Situations left: 3 / 3</span>
+      </div>
+      <div id="rolesOut" class="roles-out" style="display:none;"></div>
+      <div id="p2Card" class="oral-card empty">Press “Draw a situation” to begin.</div>
+
+      <div id="privArea" style="display:none;">
+        <p class="q" style="margin-top:16px;">Private cards: each student opens only their own card.</p>
+        <div class="btn-row" id="privBtns"></div>
+        <div id="privBox" class="priv-box" style="display:none;"></div>
+      </div>
+
+      <div class="timer" id="t2box"></div>
+    </div>
+
+    <div class="card teacher-only">
+      <span class="eyebrow">Teacher view</span>
+      <details class="collapsible">
+        <summary>All situations with private cards and reference solutions</summary>
+        <div class="collapsible-body" id="p2All"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- HELP -->
+  <section class="panel" id="p-help">
+    <div class="card">
+      <span class="eyebrow">Checklist · Part 1</span>
+      <h2>Individual presentation</h2>
+      <ul class="self-check">
+        <li><input type="checkbox"> I covered the five points on my card.</li>
+        <li><input type="checkbox"> I used the structures in Must use.</li>
+        <li><input type="checkbox"> I spoke in complete sentences.</li>
+        <li><input type="checkbox"> I spoke clearly and I didn't use Spanish.</li>
+        <li><input type="checkbox"> I understood and answered the examiner's questions.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="eyebrow">Checklist · Part 2</span>
+      <h2>Group task</h2>
+      <ul class="self-check">
+        <li><input type="checkbox"> I asked questions and I answered my partner(s).</li>
+        <li><input type="checkbox"> I listened and I reacted to what they said.</li>
+        <li><input type="checkbox"> I gave reasons (because ...).</li>
+        <li><input type="checkbox"> I used the structures in Must use.</li>
+        <li><input type="checkbox"> We reached one decision together.</li>
+        <li><input type="checkbox"> Everybody spoke and I used English all the time.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="eyebrow">Useful language · Part 2</span>
+      <h2>What can I say?</h2>
+      <table class="be-table">
+        <tr><th>To...</th><th>You can say</th></tr>
+        <tr><td>Ask for information</td><td>Are you free on Monday? · What do you like doing? · Is there a printer in the library?</td></tr>
+        <tr><td>Give information</td><td>On Thursday I work until four. · I can't stay after 7:30.</td></tr>
+        <tr><td>Suggest</td><td>What about the study room? · Let's meet on Thursday at five.</td></tr>
+        <tr><td>Agree</td><td>Good idea! · OK, that's fine for me. · Yes, me too.</td></tr>
+        <tr><td>Disagree politely</td><td>I'm sorry, I can't. · I prefer ... because ...</td></tr>
+        <tr><td>Give reasons</td><td>... because it's quiet. · ... because I don't like the cold.</td></tr>
+        <tr><td>Make a decision</td><td>OK, so we will ... · Great, it's decided!</td></tr>
+        <tr><td>Ask for repetition</td><td>Sorry, can you repeat that, please?</td></tr>
+      </table>
+    </div>
+    <div class="card teacher-only">
+      <span class="eyebrow">Teacher view</span>
+      <h2>Evaluación (resumen)</h2>
+      <p style="font-size:14px;line-height:1.7;margin:0;"><b>Parte 1 (50 puntos):</b> tarea y contenido 10 · gramática 15 · vocabulario 10 · fluidez y pronunciación 10 · preguntas de la docente 5.<br>
+      <b>Parte 2 (50 puntos):</b> interacción 15 · resolución de la tarea 10 · gramática y vocabulario 10 · fluidez y pronunciación 10 · informe final 5.<br>
+      Las rúbricas completas y la grilla de observación están en el Claude Doc del examen oral.</p>
+    </div>
+  </section>
+
+  <footer class="foot">English Level I · Final Oral Exam · Departamento de Lenguas Extranjeras, UNLPam</footer>
+</div>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ goToTab(btn.dataset.panel); });
+  });
+  function goToTab(panelId){
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.querySelector('.tab-btn[data-panel="'+panelId+'"]').classList.add('active');
+    document.getElementById(panelId).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function printPage(){
+    try{ window.print(); }
+    catch(e){ alert("Printing is blocked in this preview. Open the downloaded file (or the published page) outside Claude and print from there."); }
+  }
+  function toggleTeacher(){
+    document.body.classList.toggle('teacher');
+    const on = document.body.classList.contains('teacher');
+    document.getElementById('teacherBtn').textContent = '👩‍🏫 Teacher view: ' + (on ? 'on' : 'off');
+  }
+  function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(a){
+    a = a.slice();
+    for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  // ---------- DATA: PART 1 ----------
+  const CARDS = [
+    {n:1, title:"About me", pts:[
+      "Say your full name and spell your surname.",
+      "Say your age, your nationality and where you live.",
+      "Say what you study and which year you are in.",
+      "Describe a typical day: two activities with times.",
+      "Say two things you love or hate doing in your free time."],
+     use:"to be · present simple · love / hate + -ing",
+     q:["How do you spell your first name?","What time do you get up on weekdays?"]},
+    {n:2, title:"My studies and my routine", pts:[
+      "Say what you study and why you like it.",
+      "Say your timetable: days and times of your classes.",
+      "Say how often you study in the library (or in another place).",
+      "Say two things you can do and one thing you can't do.",
+      "Say one thing you do every day and one thing you never do."],
+     use:"present simple · frequency adverbs · can / can't",
+     q:["Do you study alone or in a group?","What can you do very well?"]},
+    {n:3, title:"My Faculty", pts:[
+      "Describe one place in your Faculty and say where it is.",
+      "Say what there is in it (at least three things).",
+      "Say one thing that there isn't.",
+      "Say how often you go there and who you go with.",
+      "Imagine it is now: say what people are doing there right now."],
+     use:"there is / there are · prepositions of place · present continuous",
+     q:["Is there a cafeteria near this place?","What is next to it?"]},
+    {n:4, title:"My likes and my trips", pts:[
+      "Say three things you like, love or enjoy doing.",
+      "Say how you prefer to travel and why.",
+      "Say what the weather is like in your favourite season.",
+      "Name one place you want to visit and say two things you can do there.",
+      "Give your opinion: bus or plane? Why?"],
+     use:"like / love / enjoy + -ing · prefer · because · can",
+     q:["Why do you like that activity?","What's the weather like today?"]},
+    {n:5, title:"My last experience", pts:[
+      "Say where you went last weekend or last summer.",
+      "Say who you went with and how you travelled.",
+      "Say two things you did.",
+      "Say one thing you didn't do.",
+      "Say what you liked about it."],
+     use:"past simple (affirmative and negative) · yesterday, last weekend, last summer",
+     q:["Did you like the food?","What did you buy?"]},
+    {n:6, title:"My plans", pts:[
+      "Say what you will do tomorrow.",
+      "Say what you will do next week.",
+      "Say one plan for next year.",
+      "Say what you will study or practise after this course.",
+      "Say one thing you will not do."],
+     use:"will / won't · tomorrow, next week, next year",
+     q:["What time will you get up tomorrow?","Will you travel this year?"]}
+  ];
+
+  // ---------- DATA: PART 2 ----------
+  const T = (rows) => '<div style="overflow-x:auto;"><table class="be-table">' + rows.map((r,i)=>'<tr>' + r.map(c=> (i===0 ? '<th>' : '<td>') + c + (i===0 ? '</th>' : '</td>')).join('') + '</tr>').join('') + '</table></div>';
+  const SITS = [
+    {id:"A", title:"Situation A: Find a time to meet",
+     situation:"You must prepare a presentation together. You need <b>one hour</b> this week, from Monday to Friday, at 3:00, 4:00 or 5:00. Find a free time, choose a place and decide what each person will bring.",
+     shared: '<p class="q">Places at the Faculty</p>' + T([
+       ["Place","Where","What there is","Rules"],
+       ["Library","Ground floor","Quiet. Free Wi-Fi. A printer.","You can't talk or eat."],
+       ["Cafeteria","Ground floor","Noisy. Free Wi-Fi. Coffee and snacks.","There isn't a printer."],
+       ["Study room","First floor, next to the lift","Quiet. Free Wi-Fi. A printer.","You can talk quietly."],
+       ["Computer lab","Second floor","Free Wi-Fi. Three printers.","You can't talk loudly."]]),
+     task:["Ask and answer questions to find the free times you share.","Choose the best day and time.","Choose the place and explain why (there is / there isn't, you can / you can't).","Decide what each person will bring.","Report: We will meet on ... at ... in the ... because ..."],
+     use:"present simple (my agenda) · times and days · can / can't · there is / there isn't · will",
+     priv:{
+       A:'<p><b>Student A.</b> You need a quiet place with a printer.</p>' + T([["","Mon","Tue","Wed","Thu","Fri"],["3:00","work","free","class","free","free"],["4:00","work","free","free","free","dentist"],["5:00","free","gym","free","free","free"]]),
+       B:'<p><b>Student B.</b> You need free Wi-Fi and a place where you can talk.</p>' + T([["","Mon","Tue","Wed","Thu","Fri"],["3:00","free","choir","free","study group","bus home"],["4:00","free","free","work","free","bus home"],["5:00","free","free","work","free","bus home"]]),
+       C:'<p><b>Student C.</b> You have a laptop and you will bring it.</p>' + T([["","Mon","Tue","Wed","Thu","Fri"],["3:00","free","free","free","free","free"],["4:00","free","volunteering","free","language course","free"],["5:00","family dinner","free","free","free","free"]])},
+     solution:{pair:"Common free times: Monday 5:00, Tuesday 4:00, Thursday 4:00 and Thursday 5:00. Best place: the study room (quiet, printer, Wi-Fi, you can talk quietly).",
+               trio:"The only common free time is Thursday at 5:00. Best place: the study room."}},
+    {id:"B", title:"Situation B: A Welcome Day for an exchange student",
+     situation:"Marie, an exchange student from France, arrives on Saturday. You are her student guides. Plan <b>one day with four activities</b> (morning, lunch, afternoon, evening). Marie has <b>€30</b> for the day. Weather forecast: <b>Saturday morning: cold and windy. Saturday afternoon: sunny.</b>",
+     shared: '<p class="q">Options</p>' + T([
+       ["Time of day","Option","Information"],
+       ["Morning","Museum of Natural Science","Inside. €5 for students."],
+       ["Morning","Walk along the river","Outside. Free."],
+       ["Morning","Tour of the Faculty and the library","Inside. Free."],
+       ["Lunch","Faculty cafeteria","Cheap. €6."],
+       ["Lunch","Pizza place","€12."],
+       ["Afternoon","Football match at the university","Outside. Free."],
+       ["Afternoon","Picnic in the park","Outside. Free."],
+       ["Afternoon","Cinema","Inside. €8."],
+       ["Evening","Concert at the theatre","€10."],
+       ["Evening","Dinner with students","€8."],
+       ["Transport","Bus","€2 each way."],
+       ["Transport","Bike","Free."]]),
+     task:["Say what you like and don't like. Ask your partner(s) the same.","Choose one option for each time of day and decide the time.","Choose the transport and check the total cost (maximum €30).","Give reasons for your choices (because ...).","Report: On Saturday we will ... at ... because ..."],
+     use:"like / love / enjoy + -ing · prefer · because · can / can't · weather words · will",
+     priv:{
+       A:'<p><b>Student A.</b> You love museums and you don\'t like cold weather. You prefer travelling by bus.</p>',
+       B:'<p><b>Student B.</b> You love cycling and you enjoy playing football. You don\'t like cinema. You have only €10 for your guide\'s expenses.</p>',
+       C:'<p><b>Student C.</b> You enjoy taking photos and you like cinema. You can\'t walk a lot because you have a bad knee.</p>'},
+     solution:{pair:"There is no single answer. Check that the group agrees on one option per time of day, the total is no more than €30 and they give reasons (for example, museum in the morning because it is cold and windy).",
+               trio:"There is no single answer. The third guide adds a limit (not much walking): a good plan avoids long outdoor walks and includes cinema or a museum."}},
+    {id:"C", title:"Situation C: The farewell party of the course",
+     situation:"Your class has a farewell party on <b>Friday between 6:00 and 9:00 p.m.</b> at the Faculty. Decide the place, the start and end times, two activities, the food and the drinks, and what each person will bring.",
+     shared: '<p class="q">Places</p>' + T([
+       ["Place","Where","What there is"],
+       ["Cafeteria","Ground floor, next to the library","Many tables and chairs. A kitchen. There isn't space to dance."],
+       ["Patio","Behind the library","Benches and a basketball court. It's windy on Fridays."],
+       ["Classroom 12","First floor, opposite the lift","A projector, speakers and a big whiteboard. There isn't a kitchen."]]),
+     task:["Say what you can and can't do and what you like.","Choose the place and the times and explain why.","Choose two activities and the food and drinks.","Decide who will bring what (I will bring ...).","Report: Our party will be in the ... from ... to ... because ..."],
+     use:"there is / there are · prepositions of place · like / hate + -ing · can / can't · will · because",
+     priv:{
+       A:'<p><b>Student A.</b> You can\'t stay after 7:30 because your bus is at 7:45. You are vegetarian.</p>',
+       B:'<p><b>Student B.</b> You love playing games and you hate dancing. You don\'t like loud music.</p>',
+       C:'<p><b>Student C.</b> You play the guitar and you love singing. You can\'t carry heavy things.</p>'},
+     solution:{pair:"There is no single answer. Check that the group agrees on a place, times, two activities and who brings what, with reasons (for example, party from 6:00 to 7:30 so that Student A can stay).",
+               trio:"There is no single answer. The third student adds music (guitar) and a limit on carrying things: a good plan has light things to bring and calm music."}}
+  ];
+
+  // ---------- TIMER ----------
+  let audioCtx = null;
+  function beep(){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = 880; g.gain.value = 0.08;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + 0.35);
+    }catch(e){}
+  }
+  function mmss(s){ s = Math.max(0, s); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+  function Timer(boxId){
+    this.box = document.getElementById(boxId); this.phases = []; this.idx = 0; this.left = 0; this.t = null; this.running = false; this.done = false;
+    const self = this;
+    this.box.innerHTML = '<div class="tm-phase"></div><div class="tm-time">00:00</div><div class="timerbar"><div></div></div><div class="tm-list"></div>' +
+      '<div class="btn-row" style="justify-content:center;"><button class="btn">▶ Start</button><button class="btn ghost">⏸ Pause</button><button class="btn ghost">↺ Reset</button></div>';
+    const b = this.box.querySelectorAll('button');
+    b[0].onclick = function(){ self.start(); };
+    b[1].onclick = function(){ self.pause(); };
+    b[2].onclick = function(){ self.reset(); };
+  }
+  Timer.prototype.set = function(phases){ this.pause(); this.phases = phases; this.reset(); };
+  Timer.prototype.reset = function(){ this.pause(); this.idx = 0; this.done = false; this.left = this.phases.length ? this.phases[0].s : 0; this.render(); };
+  Timer.prototype.start = function(){
+    if(this.running || !this.phases.length) return;
+    if(this.done){ this.reset(); }
+    this.running = true; const self = this;
+    this.t = setInterval(function(){ self.tick(); }, 1000);
+    this.render();
+  };
+  Timer.prototype.pause = function(){ clearInterval(this.t); this.running = false; };
+  Timer.prototype.tick = function(){
+    this.left--;
+    if(this.left <= 0){
+      beep();
+      this.idx++;
+      if(this.idx >= this.phases.length){ this.pause(); this.done = true; this.left = 0; this.render(); return; }
+      this.left = this.phases[this.idx].s;
+    }
+    this.render();
+  };
+  Timer.prototype.render = function(){
+    const ph = this.phases[Math.min(this.idx, this.phases.length-1)];
+    this.box.querySelector('.tm-phase').textContent = this.done ? 'Time is up!' : (ph ? ph.label : '');
+    this.box.querySelector('.tm-time').textContent = mmss(this.left);
+    const pct = (this.done || !ph) ? 0 : (this.left / ph.s) * 100;
+    this.box.querySelector('.timerbar div').style.width = pct + '%';
+    this.box.querySelector('.tm-list').innerHTML = this.phases.map((p,i)=> '<span class="tm-chip' + (i === this.idx && !this.done ? ' cur' : '') + '">' + esc(p.label) + ' · ' + mmss(p.s) + '</span>').join('');
+  };
+
+  let timer1 = null, timer2 = null;
+
+  // ---------- PART 1 ----------
+  let deck1 = [1,2,3,4,5,6];
+  function updateDeck1(){ document.getElementById('deck1').textContent = 'Cards left: ' + deck1.length + ' / ' + CARDS.length; }
+  function cardHtml(c, withQ){
+    return '<div class="oc-head"><span class="oc-num">Card ' + c.n + '</span><h3>' + esc(c.title) + '</h3></div><ul class="oc-list">' + c.pts.map(p=>'<li>' + esc(p) + '</li>').join('') + '</ul>' +
+      '<p class="oc-use"><b>Must use:</b> ' + esc(c.use) + '</p>' +
+      (withQ ? '<div class="teacher-only teacher-q"><b>Examiner\'s questions:</b> ' + c.q.map(esc).join(' · ') + '</div>' : '');
+  }
+  function drawCard1(){
+    if(deck1.length === 0){ deck1 = CARDS.map(c=>c.n); }
+    const n = pick(deck1);
+    deck1 = deck1.filter(x => x !== n);
+    const c = CARDS.find(x => x.n === n);
+    const el = document.getElementById('p1Card');
+    el.className = 'oral-card';
+    el.innerHTML = cardHtml(c, true);
+    updateDeck1();
+    timer1.reset();
+  }
+  function resetDeck1(){
+    deck1 = CARDS.map(c=>c.n); updateDeck1();
+    const el = document.getElementById('p1Card'); el.className = 'oral-card empty'; el.textContent = 'Press “Draw a card” to begin.';
+    timer1.reset();
+  }
+
+  // ---------- PART 2 ----------
+  let mode = 'pair', deck2 = ['A','B','C'], curSit = null;
+  function updateDeck2(){ document.getElementById('deck2').textContent = 'Situations left: ' + deck2.length + ' / ' + SITS.length; }
+  function setMode(m){
+    mode = m;
+    document.getElementById('modePair').classList.toggle('active', m === 'pair');
+    document.getElementById('modeTrio').classList.toggle('active', m === 'trio');
+    document.getElementById('nm2').style.display = (m === 'trio') ? '' : 'none';
+    document.getElementById('rolesOut').style.display = 'none';
+    if(curSit){ renderSituation(); }
+    else { setTimer2(); }
+  }
+  function setTimer2(){
+    timer2.set([{label:'Preparation', s:60}, {label:'Conversation', s:(mode === 'pair' ? 300 : 420)}, {label:'Final report', s:60}]);
+  }
+  function renderSituation(){
+    const s = SITS.find(x => x.id === curSit);
+    const el = document.getElementById('p2Card');
+    el.className = 'oral-card';
+    el.innerHTML = '<div class="oc-head"><span class="oc-num">' + (mode === 'pair' ? 'Pair' : 'Trio') + '</span><h3>' + esc(s.title) + '</h3></div>' +
+      '<p>' + s.situation + '</p>' + s.shared +
+      '<p class="q" style="margin-top:14px;">Your task</p><ol class="oc-list">' + s.task.map(t=>'<li>' + esc(t) + '</li>').join('') + '</ol>' +
+      '<p class="oc-use"><b>Must use:</b> ' + esc(s.use) + '</p>' +
+      '<div class="teacher-only teacher-q"><b>Reference solution (' + (mode === 'pair' ? 'pair' : 'trio') + '):</b> ' + esc(s.solution[mode]) + '</div>';
+    const roles = (mode === 'pair') ? ['A','B'] : ['A','B','C'];
+    document.getElementById('privArea').style.display = 'block';
+    document.getElementById('privBtns').innerHTML = roles.map(r=>'<button class="btn ghost" onclick="showPrivate(\'' + r + '\')">Student ' + r + '</button>').join('') + '<button class="btn ghost" onclick="hidePrivate()">Hide card</button>';
+    hidePrivate();
+    setTimer2();
+  }
+  function drawSituation(){
+    if(deck2.length === 0){ deck2 = SITS.map(s=>s.id); }
+    curSit = pick(deck2);
+    deck2 = deck2.filter(x => x !== curSit);
+    updateDeck2();
+    renderSituation();
+  }
+  function resetDeck2(){
+    deck2 = SITS.map(s=>s.id); curSit = null; updateDeck2();
+    const el = document.getElementById('p2Card'); el.className = 'oral-card empty'; el.textContent = 'Press “Draw a situation” to begin.';
+    document.getElementById('privArea').style.display = 'none';
+    document.getElementById('rolesOut').style.display = 'none';
+    setTimer2();
+  }
+  function showPrivate(r){
+    const s = SITS.find(x => x.id === curSit);
+    if(!s) return;
+    const box = document.getElementById('privBox');
+    box.style.display = 'block';
+    box.innerHTML = '<div class="priv-warn">Private card · only Student ' + r + ' looks!</div>' + s.priv[r];
+  }
+  function hidePrivate(){
+    const box = document.getElementById('privBox');
+    box.style.display = 'none'; box.innerHTML = '';
+  }
+  function drawRoles(){
+    const n = (mode === 'pair') ? 2 : 3;
+    const names = [];
+    for(let i=0;i<n;i++){
+      const v = document.getElementById('nm'+i).value.trim();
+      names.push(v || ('Student ' + (i+1)));
+    }
+    const roles = shuffle(['A','B','C'].slice(0, n));
+    const out = document.getElementById('rolesOut');
+    out.style.display = 'flex';
+    out.innerHTML = names.map((nm,i)=>'<span class="role-chip"><b>' + esc(nm) + '</b> → Student ' + roles[i] + '</span>').join('');
+  }
+
+  window.addEventListener('DOMContentLoaded', ()=>{
+    timer1 = new Timer('t1box');
+    timer1.set([{label:'Preparation', s:60}, {label:'Speaking', s:120}, {label:"Examiner's questions", s:60}]);
+    timer2 = new Timer('t2box');
+    setTimer2();
+    document.getElementById('p1All').innerHTML = CARDS.map(c=>'<div class="oral-card small">' + cardHtml(c, true) + '</div>').join('');
+    document.getElementById('p2All').innerHTML = SITS.map(s=>
+      '<div class="oral-card small"><div class="oc-head"><span class="oc-num">' + s.id + '</span><h3>' + esc(s.title) + '</h3></div><p>' + s.situation + '</p>' + s.shared +
+      '<p class="q">Private cards</p>' + ['A','B','C'].map(r=>'<div class="priv-print">' + s.priv[r] + '</div>').join('') +
+      '<p class="oc-use"><b>Pair:</b> ' + esc(s.solution.pair) + '<br><b>Trio:</b> ' + esc(s.solution.trio) + '</p></div>').join('');
+  });
+</script>
+</body>
+</html>
